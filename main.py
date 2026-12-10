@@ -665,6 +665,9 @@ async def main():
 
     nexus.subscribe("common/user_connected", _on_user_connected)
     nexus.start_listening()
+    # Interface HTTP directe pour le backend full duplex (sans Nexus), voir direct_http.py
+    import direct_http
+    asyncio.create_task(direct_http.serve(__import__("sys").modules[__name__], "_new_nexus_client", _on_user_connected))
     logger.info(f"PDF service démarré — dossier: {PDF_FOLDER}, cache: {CACHE_FILE}, compteur initial: {DOC_COUNTER_INITIAL}")
     await asyncio.Event().wait()
 
